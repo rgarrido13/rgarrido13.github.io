@@ -17,6 +17,14 @@ const projects = [
     linkLabel: null,
   },
   {
+    title: "Rigorous Evaluation & Reproducible Inference for Retinal Screening",
+    description: "Designed and ran a 67-configuration benchmark of CNN and vision-transformer models for diabetic-retinopathy screening across two clinical test sets (5,782 images, 1,533 patients), with thresholds frozen on internal data before external testing (~0.90 sensitivity and specificity on the external site). Showed a ResNet-50 ensemble matched the top SwinV2-L transformer ensembles at a fraction of the size, that model rankings shift with the aggregation unit (patient vs. eye), and that model selection was statistically underpowered, introducing paired comparisons so choices aren't made on noise. Also caught a silent failure: two JPEG decoder versions produced predictions differing by up to 0.53 with no error or warning. I built an automated parity check that halts the pipeline on mismatch (divergence cut to 1.6e-06) and now run a recurring 3-stage inference pipeline (quality gate → laser-treatment detection → disease classification) on SLURM GPUs.",
+    tags: ["Model Evaluation", "Vision Transformers", "CNNs", "Reproducibility", "SLURM / GPU"],
+    statuses: ["Ongoing"],
+    link: null,
+    linkLabel: null,
+  },
+  {
     title: "Uncertainty Quantification in Outbreak Models",
     description: "Bayesian/MCMC inference pipeline for SEIR-based epidemiological models applied to real-world surveillance data. Reduces predictive uncertainty and informs public health decision-making.",
     tags: ["NumPyro", "MCMC", "Bayesian Inference", "SEIR"],

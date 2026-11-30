@@ -15,6 +15,16 @@ const publications = [
     venue: "The Lancet Regional Health \u2013 Americas",
     link: "https://www.thelancet.com/journals/lanam/article/PIIS2667-193X(25)00370-9/fulltext",
   },
+  {
+    title: "Ethnicity-Diverse Training Improves Equity and Diagnostic Accuracy of Transformer-Based Diabetic Retinopathy Detection on Ultrawide-Field Retinal Images",
+    venue: "PLOS Digital Health (under review)",
+    link: null,
+  },
+  {
+    title: "Ensemble Deep Learning for Retinal Image Quality Assessment in Diabetic Retinopathy Screening",
+    venue: "ARVO 2026 Annual Meeting (presentation)",
+    link: null,
+  },
 ];
 ---
 
@@ -23,7 +33,7 @@ const publications = [
     <h2 class="section-title">Publications</h2>
     <div class="pub-list">
       {publications.map((pub, i) => (
-        <a href={pub.link} target="_blank" class="pub-item card">
+        <a href={pub.link ?? undefined} target={pub.link ? "_blank" : undefined} class={`pub-item card${pub.link ? "" : " no-link"}`}>
           <span class="pub-number">{String(i + 1).padStart(2, '0')}</span>
           <div class="pub-content">
             <h3>{pub.title}</h3>
@@ -91,5 +101,13 @@ const publications = [
 
   .pub-item:hover .pub-arrow {
     opacity: 1;
+  }
+
+  .pub-item.no-link {
+    cursor: default;
+  }
+
+  .pub-item.no-link .pub-arrow {
+    display: none;
   }
 </style>
