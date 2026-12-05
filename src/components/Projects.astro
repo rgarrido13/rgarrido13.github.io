@@ -25,6 +25,14 @@ const projects = [
     linkLabel: null,
   },
   {
+    title: "Containerized Model API for Retinal Screening",
+    description: "A personal side project that packages the diabetic-retinopathy screening ensemble as a containerized web service (Docker, FastAPI). Because the models' outputs depend on which JPEG decoder is installed, the image pins the decoder, verifies its whole environment at build time and again at every start, mounts checksum-verified model weights read-only (never baked into the image), and refuses to serve if anything doesn't match. Endpoints score a single image or a whole patient (combining models per image, then aggregating per eye and per patient). GitHub Actions CI builds the image and runs the API tests inside it, so CI tests exactly what would be deployed.",
+    tags: ["Docker", "FastAPI", "GitHub Actions (CI/CD)", "PyTorch", "MLOps"],
+    statuses: ["Side Project"],
+    link: null,
+    linkLabel: null,
+  },
+  {
     title: "Uncertainty Quantification in Outbreak Models",
     description: "Bayesian/MCMC inference pipeline for SEIR-based epidemiological models applied to real-world surveillance data. Reduces predictive uncertainty and informs public health decision-making.",
     tags: ["NumPyro", "MCMC", "Bayesian Inference", "SEIR"],
@@ -145,6 +153,11 @@ const projects = [
   .status-in-progress {
     background: #f3e8ff;
     color: #6b21a8;
+  }
+
+  .status-side-project {
+    background: #e0e7ff;
+    color: #3730a3;
   }
 
   .status-under-review {
